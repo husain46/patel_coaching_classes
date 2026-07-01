@@ -378,6 +378,9 @@ textarea:focus-visible {
 .nav-cta {
   display: inline-flex;
 }
+.nav-cta-mobile {
+  display: none;
+}
 .nav-burger {
   display: none;
   flex-direction: column;
@@ -399,6 +402,7 @@ textarea:focus-visible {
     top: 0;
     right: 0;
     height: 100vh;
+    height: 100dvh;
     width: min(78vw, 340px);
     background: rgba(10, 22, 40, 0.98);
     backdrop-filter: blur(20px);
@@ -409,16 +413,24 @@ textarea:focus-visible {
     padding: 40px;
     transform: translateX(100%);
     transition: transform 0.5s var(--ease);
+    z-index: 901;
   }
   .nav-links.open {
     transform: translateX(0);
+  }
+  .nav-links a {
+    font-size: 18px;
+  }
+  .nav-cta-mobile {
+    display: inline-flex;
+    margin-top: 10px;
   }
   .nav-cta {
     display: none;
   }
   .nav-burger {
     display: flex;
-    z-index: 901;
+    z-index: 902;
   }
   .nav-burger.open span:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
@@ -428,6 +440,28 @@ textarea:focus-visible {
   }
   .nav-burger.open span:nth-child(3) {
     transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 12, 24, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 899;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s var(--ease),
+    visibility 0.4s var(--ease);
+}
+.nav-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+@media (min-width: 961px) {
+  .nav-overlay {
+    display: none;
   }
 }
 
@@ -846,15 +880,39 @@ textarea:focus-visible {
   border-radius: var(--radius-l);
   overflow: hidden;
   aspect-ratio: 4/5;
-  background: linear-gradient(160deg, var(--navy), var(--royal));
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.06), transparent 40%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.035) 0 2px,
+      transparent 2px 14px
+    ),
+    linear-gradient(160deg, var(--navy), var(--royal));
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  padding: 40px;
   box-shadow: 0 40px 70px -30px rgba(10, 22, 40, 0.4);
+  position: relative;
 }
-.about-img {
-  width: 55%;
-  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.3));
+.about-frame::before {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: calc(var(--radius-l) - 10px);
+}
+.about-placeholder-label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 600;
+  max-width: 200px;
 }
 .about-badge {
   position: absolute;
@@ -1395,6 +1453,14 @@ textarea:focus-visible {
   color: var(--navy);
   flex-shrink: 0;
 }
+.ci svg {
+  width: 20px;
+  height: 20px;
+}
+.ci-whatsapp {
+  background: linear-gradient(160deg, #3fe07a, #1fa653);
+  color: var(--white);
+}
 .contact-row strong {
   display: block;
   color: var(--navy);
@@ -1491,8 +1557,12 @@ textarea:focus-visible {
   box-shadow: 0 16px 36px -12px rgba(10, 22, 40, 0.45);
   animation: fabPulse 3s ease-in-out infinite;
 }
+.fab svg {
+  width: 26px;
+  height: 26px;
+}
 .fab-whatsapp {
-  background: linear-gradient(160deg, #2fd06b, #1fa653);
+  background: linear-gradient(160deg, #3fe07a, #1fa653);
   color: var(--white);
 }
 .fab-call {
@@ -1507,6 +1577,21 @@ textarea:focus-visible {
   }
   50% {
     transform: scale(1.08);
+  }
+}
+@media (max-width: 560px) {
+  .floating-actions {
+    bottom: 18px;
+    right: 18px;
+    gap: 12px;
+  }
+  .fab {
+    width: 50px;
+    height: 50px;
+  }
+  .fab svg {
+    width: 22px;
+    height: 22px;
   }
 }
 
@@ -1568,7 +1653,62 @@ textarea:focus-visible {
   }
 }
 
-/* ---------- Glass base helper ---------- */
+/* ---------- Small Phone Refinements ---------- */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 20px;
+  }
+  .nav-inner {
+    padding: 0 20px;
+  }
+  .section {
+    padding: 64px 0;
+  }
+  .hero {
+    padding: 120px 18px 50px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .btn-lg {
+    padding: 16px 28px;
+  }
+  .about-badge {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: -20px;
+  }
+  .contact-form {
+    padding: 22px;
+  }
+  .form-row {
+    gap: 0;
+  }
+  .faculty-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+  .results-counters {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
+
+html {
+  overflow-x: hidden;
+}
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
 .glass {
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(16px);

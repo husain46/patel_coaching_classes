@@ -52,6 +52,7 @@
   const nav = document.getElementById("nav");
   const navLinks = document.getElementById("navLinks");
   const navBurger = document.getElementById("navBurger");
+  const navOverlay = document.getElementById("navOverlay");
   function onScrollNav() {
     if (window.scrollY > 40) nav.classList.add("scrolled");
     else nav.classList.remove("scrolled");
@@ -59,17 +60,33 @@
   window.addEventListener("scroll", onScrollNav, { passive: true });
   onScrollNav();
 
+  function closeMenu() {
+    navBurger.classList.remove("open");
+    navLinks.classList.remove("open");
+    navOverlay?.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  function openMenu() {
+    navBurger.classList.add("open");
+    navLinks.classList.add("open");
+    navOverlay?.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
   if (navBurger) {
     navBurger.addEventListener("click", () => {
-      navBurger.classList.toggle("open");
-      navLinks.classList.toggle("open");
+      navLinks.classList.contains("open") ? closeMenu() : openMenu();
     });
-    navLinks.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => {
-        navBurger.classList.remove("open");
-        navLinks.classList.remove("open");
-      }),
-    );
+    navLinks
+      .querySelectorAll("a")
+      .forEach((a) => a.addEventListener("click", closeMenu));
+    navOverlay?.addEventListener("click", closeMenu);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenu();
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 960) closeMenu();
+    });
   }
 
   /* ---------- Scroll Reveal (Intersection Observer) ---------- */
